@@ -273,7 +273,7 @@ def query_fingerprint(document: GraphQLDocument) -> str:
             else:
                 label = definition.operation
             break
-    query_hash = hashlib.md5(document.document_string.encode("utf-8")).hexdigest()
+    query_hash = hashlib.sha256(document.document_string.encode("utf-8")).hexdigest()
     return f"{label}:{query_hash}"
 
 

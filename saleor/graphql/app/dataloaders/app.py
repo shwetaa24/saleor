@@ -14,7 +14,7 @@ CACHE_TIMEOUT = 30 * 60 * 60 * 24  # 30 days
 
 def create_app_cache_key_from_token(token: str) -> str:
     """Create a cache key for the app based on the token."""
-    return f"AppByTokenLoader:{hashlib.md5(token.encode('utf-8')).hexdigest()}"
+    return f"AppByTokenLoader:{hashlib.sha256(token.encode('utf-8')).hexdigest()}"
 
 
 class AppByIdLoader(DataLoader[str, App]):

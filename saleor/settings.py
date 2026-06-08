@@ -83,7 +83,7 @@ SOFT_MEMORY_LIMIT_IN_MB = os.environ.get("SOFT_MEMORY_LIMIT_IN_MB", None)
 HARD_MEMORY_LIMIT_IN_MB = os.environ.get("HARD_MEMORY_LIMIT_IN_MB", None)
 validate_and_set_rlimit(SOFT_MEMORY_LIMIT_IN_MB, HARD_MEMORY_LIMIT_IN_MB)
 
-DEBUG = get_bool_from_env("DEBUG", True)
+DEBUG = get_bool_from_env("DEBUG", False)
 
 SITE_ID = 1
 
@@ -504,14 +504,31 @@ MAX_IMAGE_FILE_SIZE = int(
 TEST_RUNNER = "saleor.tests.runner.PytestTestRunner"
 
 
-PLAYGROUND_ENABLED = get_bool_from_env("PLAYGROUND_ENABLED", True)
+PLAYGROUND_ENABLED = get_bool_from_env("PLAYGROUND_ENABLED", DEBUG)
 
 ALLOWED_HOSTS = get_list(os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1"))
+_DEFAULT_GRAPHQL_ORIGINS = "*" if DEBUG else ""
 ALLOWED_GRAPHQL_ORIGINS: list[str] = get_list(
-    os.environ.get("ALLOWED_GRAPHQL_ORIGINS", "*")
+    os.environ.get("ALLOWED_GRAPHQL_ORIGINS", _DEFAULT_GRAPHQL_ORIGINS)
 )
+if not ALLOWED_GRAPHQL_ORIGINS and not DEBUG:
+    raise ImproperlyConfigured(
+        "ALLOWED_GRAPHQL_ORIGINS environment variable must be set when DEBUG=False."
+    )
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+# Security headers — active in production (when DEBUG=False)
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = "DENY"
+if not DEBUG:
+    SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", 31536000))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = get_bool_from_env(
+        "SECURE_HSTS_INCLUDE_SUBDOMAINS", True
+    )
+    SECURE_HSTS_PRELOAD = get_bool_from_env("SECURE_HSTS_PRELOAD", True)
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 # Amazon S3 configuration
 # See https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html

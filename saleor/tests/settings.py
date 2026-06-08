@@ -23,10 +23,12 @@ POPULATE_DEFAULTS = False
 
 CELERY_TASK_ALWAYS_EAGER = True
 
+DEBUG = True
 PUBLIC_URL = "https://example.com"
 SECRET_KEY = "NOTREALLY"
 
 ALLOWED_CLIENT_HOSTS = ["www.example.com"]
+ALLOWED_GRAPHQL_ORIGINS = ["*"]
 
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 

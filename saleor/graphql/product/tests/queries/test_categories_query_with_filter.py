@@ -213,10 +213,10 @@ query (
 @pytest.mark.parametrize(
     ("channel", "filter_channel", "count", "indexes_of_products_in_result"),
     [
-        ("channel_USD.slug", "channel_USD.slug", 2, [1, 2]),
-        ("channel_USD.slug", "channel_PLN.slug", 2, [1, 2]),
-        ("channel_PLN.slug", "channel_USD.slug", 1, [0]),
-        ("channel_PLN.slug", "channel_PLN.slug", 1, [0]),
+        ("channel_USD", "channel_USD", 2, [1, 2]),
+        ("channel_USD", "channel_PLN", 2, [1, 2]),
+        ("channel_PLN", "channel_USD", 1, [0]),
+        ("channel_PLN", "channel_PLN", 1, [0]),
     ],
 )
 def test_category_filter_products_by_channel(
@@ -246,10 +246,11 @@ def test_category_filter_products_by_channel(
         for index in indexes_of_products_in_result
     ]
 
+    channels = {"channel_USD": channel_USD, "channel_PLN": channel_PLN}
     variables = {
         "id": graphene.Node.to_global_id("Category", category.pk),
-        "channel": eval(channel),
-        "filters": {"channel": eval(filter_channel)},
+        "channel": channels[channel].slug,
+        "filters": {"channel": channels[filter_channel].slug},
     }
 
     # when
