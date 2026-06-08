@@ -41,7 +41,7 @@ def test_tracing_query_hashing(
     span = get_span_by_name(get_test_spans(), query)
 
     # then
-    hash = hashlib.md5(
+    hash = hashlib.sha256(
         span.attributes[graphql_attributes.GRAPHQL_DOCUMENT].encode("utf-8")
     ).hexdigest()
     assert (
@@ -81,7 +81,7 @@ def test_tracing_query_hashing_with_fragment(
     span = get_span_by_name(get_test_spans(), query)
 
     # then
-    hash = hashlib.md5(
+    hash = hashlib.sha256(
         span.attributes[graphql_attributes.GRAPHQL_DOCUMENT].encode("utf-8")
     ).hexdigest()
     assert (
@@ -149,7 +149,7 @@ def test_tracing_query_hashing_unnamed_query(
     span = get_span_by_name(get_test_spans(), query)
 
     # then
-    hash = hashlib.md5(
+    hash = hashlib.sha256(
         span.attributes[graphql_attributes.GRAPHQL_DOCUMENT].encode("utf-8")
     ).hexdigest()
     assert (
@@ -183,7 +183,7 @@ def test_tracing_query_hashing_unnamed_query_no_query_spec(
     span = get_span_by_name(get_test_spans(), query)
 
     # then
-    hash = hashlib.md5(
+    hash = hashlib.sha256(
         span.attributes[graphql_attributes.GRAPHQL_DOCUMENT].encode("utf-8")
     ).hexdigest()
     assert (
@@ -226,7 +226,7 @@ def test_tracing_mutation_hashing(
     span = get_span_by_name(get_test_spans(), mutation)
 
     # then
-    hash = hashlib.md5(
+    hash = hashlib.sha256(
         span.attributes[graphql_attributes.GRAPHQL_DOCUMENT].encode("utf-8")
     ).hexdigest()
     assert (
